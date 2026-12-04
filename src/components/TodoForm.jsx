@@ -5,8 +5,8 @@ import { PlusIcon } from './Icons.jsx';
 
 const PRIORITY_PILL_ACTIVE = {
   high: 'bg-rose-600 text-white border-rose-600',
-  medium: 'bg-amber-500 text-white border-amber-500',
-  low: 'bg-slate-700 text-white border-slate-700 dark:bg-slate-600 dark:border-slate-600',
+  medium: 'bg-amber-600 text-white border-amber-600',
+  low: 'bg-zinc-700 text-white border-zinc-700 dark:bg-zinc-600 dark:border-zinc-600',
 };
 
 export function TodoForm() {
@@ -34,19 +34,19 @@ export function TodoForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs space-y-4"
+      className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-xs space-y-4"
     >
       <div>
-        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+        <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
           Create New Task
         </h2>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+        <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
           Add a task with priority and optional deadline.
         </p>
       </div>
 
       <div>
-        <label htmlFor="new-task-title" className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+        <label htmlFor="new-task-title" className="block text-xs font-medium text-zinc-600 dark:text-zinc-300 mb-1.5">
           Task title
         </label>
         <input
@@ -55,12 +55,12 @@ export function TodoForm() {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="What needs to be done?"
-          className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+          className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700/80 bg-zinc-50 dark:bg-zinc-950/70 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 dark:focus:border-blue-400"
         />
       </div>
 
       <div>
-        <span className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+        <span className="block text-xs font-medium text-zinc-600 dark:text-zinc-300 mb-1.5">
           Priority
         </span>
         <div className="grid grid-cols-3 gap-2">
@@ -74,7 +74,7 @@ export function TodoForm() {
                 className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors ${
                   active
                     ? PRIORITY_PILL_ACTIVE[item.value]
-                    : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    : 'border-zinc-200 dark:border-zinc-700/80 bg-zinc-50 dark:bg-zinc-950/70 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                 }`}
               >
                 {item.label}
@@ -85,22 +85,22 @@ export function TodoForm() {
       </div>
 
       <div>
-        <label htmlFor="new-task-due" className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
-          Due date <span className="text-slate-400 font-normal">(optional)</span>
+        <label htmlFor="new-task-due" className="block text-xs font-medium text-zinc-600 dark:text-zinc-300 mb-1.5">
+          Due date <span className="text-zinc-400 font-normal">(optional)</span>
         </label>
         <input
           id="new-task-due"
           type="date"
           value={dueDate}
           onChange={(e) => setDueDate(e.target.value)}
-          className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+          className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700/80 bg-zinc-50 dark:bg-zinc-950/70 px-3 py-2 text-xs text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 dark:focus:border-blue-400"
         />
       </div>
 
       <button
         type="submit"
         disabled={!title.trim()}
-        className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-45 disabled:hover:bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white transition-colors"
+        className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-45 disabled:hover:bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition-colors"
       >
         <PlusIcon className="w-4 h-4" />
         <span>Add Task</span>

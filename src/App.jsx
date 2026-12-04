@@ -24,7 +24,7 @@ function TodoWorkspace() {
   const stats = useMemo(() => getTodoStats(todos), [todos]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-100/80 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
+    <div className="min-h-screen flex flex-col bg-zinc-100/70 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors duration-200">
       <Header stats={stats} />
 
       <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-6">
@@ -35,36 +35,36 @@ function TodoWorkspace() {
 
             <section
               aria-label="Task summary"
-              className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs space-y-4"
+              className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-xs space-y-4"
             >
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+                <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
                   Overview
                 </h2>
-                <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                <span className="text-xs font-semibold text-blue-600 dark:text-blue-400">
                   {stats.completionRate}% done
                 </span>
               </div>
 
-              <div className="h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div className="h-2 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
                 <div
-                  className="h-full bg-indigo-600 dark:bg-indigo-500 transition-all duration-300"
+                  className="h-full bg-blue-600 dark:bg-blue-500 transition-all duration-300"
                   style={{ width: `${stats.completionRate}%` }}
                 />
               </div>
 
               <div className="grid grid-cols-3 gap-2.5 text-center">
-                <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-3">
-                  <p className="text-lg font-bold text-slate-900 dark:text-white">{stats.total}</p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">Total</p>
+                <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/80 dark:border-zinc-800 p-3">
+                  <p className="text-lg font-bold text-zinc-900 dark:text-zinc-50">{stats.total}</p>
+                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400">Total</p>
                 </div>
-                <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-3">
+                <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/80 dark:border-zinc-800 p-3">
                   <p className="text-lg font-bold text-amber-600 dark:text-amber-400">{stats.active}</p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">Active</p>
+                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400">Active</p>
                 </div>
-                <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-3">
+                <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/80 dark:border-zinc-800 p-3">
                   <p className="text-lg font-bold text-emerald-600 dark:text-emerald-400">{stats.completed}</p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">Done</p>
+                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400">Done</p>
                 </div>
               </div>
             </section>
@@ -73,28 +73,28 @@ function TodoWorkspace() {
           {/* Right Panel: Filters & Task List */}
           <section
             aria-label="Task list"
-            className="lg:col-span-8 xl:col-span-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs min-h-[420px] lg:min-h-[calc(100vh-7.5rem)] flex flex-col"
+            className="lg:col-span-8 xl:col-span-8 rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-xs min-h-[420px] lg:min-h-[calc(100vh-7.5rem)] flex flex-col"
           >
             <TodoFilters filters={filters} onChange={setFilters} stats={stats} />
 
             {todos.length === 0 ? (
               <div className="flex-1 flex flex-col items-center justify-center py-14 text-center">
-                <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                <p className="text-sm font-medium text-zinc-700 dark:text-zinc-200">
                   Your task list is empty
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
                   Use the form on the left to add your first task.
                 </p>
               </div>
             ) : visibleTodos.length === 0 ? (
               <div className="flex-1 flex flex-col items-center justify-center py-14 text-center">
-                <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                <p className="text-sm font-medium text-zinc-700 dark:text-zinc-200">
                   No tasks match your current filters
                 </p>
                 <button
                   type="button"
                   onClick={() => setFilters(INITIAL_FILTERS)}
-                  className="mt-2.5 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 px-3 py-1.5 text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 transition-colors"
+                  className="mt-2.5 rounded-lg bg-blue-50 dark:bg-blue-500/15 px-3 py-1.5 text-xs font-medium text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-500/25 transition-colors"
                 >
                   Reset filters
                 </button>

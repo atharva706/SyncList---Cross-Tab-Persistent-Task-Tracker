@@ -18,24 +18,24 @@ export function TodoFilters({ filters, onChange, stats }) {
   };
 
   return (
-    <div className="space-y-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+    <div className="space-y-3 pb-4 border-b border-zinc-200/80 dark:border-zinc-800">
       <div className="flex flex-col sm:flex-row gap-2.5">
         <div className="relative flex-1">
-          <SearchIcon className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <SearchIcon className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={filters.search}
             onChange={(e) => onChange((prev) => ({ ...prev, search: e.target.value }))}
             placeholder="Search tasks..."
             aria-label="Search tasks"
-            className="w-full rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-950 pl-9 pr-8 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+            className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700/80 bg-zinc-50 dark:bg-zinc-950/70 pl-9 pr-8 py-2 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 dark:focus:border-blue-400"
           />
           {filters.search && (
             <button
               type="button"
               onClick={() => onChange((prev) => ({ ...prev, search: '' }))}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
             >
               <XIcon className="w-3.5 h-3.5" />
             </button>
@@ -46,7 +46,7 @@ export function TodoFilters({ filters, onChange, stats }) {
           value={filters.priority}
           onChange={(e) => onChange((prev) => ({ ...prev, priority: e.target.value }))}
           aria-label="Filter by priority"
-          className="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+          className="rounded-xl border border-zinc-200 dark:border-zinc-700/80 bg-zinc-50 dark:bg-zinc-950/70 px-3 py-2 text-xs font-medium text-zinc-700 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 dark:focus:border-blue-400"
         >
           <option value="all">All Priorities</option>
           {Object.values(PRIORITIES).map((item) => (
@@ -61,7 +61,7 @@ export function TodoFilters({ filters, onChange, stats }) {
         <div
           role="tablist"
           aria-label="Filter tasks by status"
-          className="inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-1"
+          className="inline-flex items-center gap-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/70 p-1"
         >
           {STATUS_TABS.map((tab) => {
             const active = filters.status === tab.value;
@@ -74,12 +74,12 @@ export function TodoFilters({ filters, onChange, stats }) {
                 onClick={() => onChange((prev) => ({ ...prev, status: tab.value }))}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium transition-colors ${
                   active
-                    ? 'bg-indigo-600 text-white'
-                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800'
+                    ? 'bg-blue-600 text-white shadow-xs'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-800'
                 }`}
               >
                 <span>{tab.label}</span>
-                <span className={active ? 'text-indigo-100' : 'text-slate-400'}>
+                <span className={active ? 'text-blue-100' : 'text-zinc-400'}>
                   {counts[tab.value]}
                 </span>
               </button>
